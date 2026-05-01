@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Adelia ✨</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: black;
+    color: white;
+    overflow: hidden;
+}
+
+/* STAR BACKGROUND */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+/* CENTER */
+.center {
+    position: absolute;
+    width: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    text-align: center;
+}
+
+/* TITLE */
+.title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 60px;
+    color: #ff7eb3;
+    text-shadow: 0 0 20px #ff7eb3;
+}
+
+/* BUTTON */
+button {
+    margin-top: 30px;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #ff4f81;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* PAGE */
+.page {
+    display: none;
+}
+
+/* CAKE */
+.cake {
+    position: relative;
+    width: 140px;
+    margin: 20px auto;
+}
+
+.layer {
+    height: 40px;
+    border-radius: 10px;
+    background: pink;
+    margin: 5px;
+}
+
+.candle {
+    width: 10px;
+    height: 30px;
+    background: white;
+    margin: auto;
+    position: relative;
+}
+
+.flame {
+    width: 12px;
+    height: 12px;
+    background: orange;
+    border-radius: 50%;
+    position: absolute;
+    top: -10px;
+    animation: flicker 0.3s infinite alternate;
+}
+
+@keyframes flicker {
+    from { transform: scale(1); }
+    to { transform: scale(1.4); }
+}
+
+/* TEXT */
+#text {
+    margin-top: 20px;
+    font-size: 20px;
+    min-height: 150px;
+}
+
+/* CONFETTI */
+.confetti {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    animation: fall 4s linear infinite;
+}
+
+@keyframes fall {
+    0% { top: -10%; }
+    100% { top: 110%; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<!-- PAGE 1 -->
+<div class="center" id="start">
+    <div class="title">Untuk Adelia ✨</div>
+    <p>Klik untuk memulai sesuatu yang spesial 🎁</p>
+    <button onclick="start()">Mulai</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="center page" id="main">
+    <h1>Selamat Ulang Tahun 🎉</h1>
+
+    <div class="cake">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="layer"></div>
+        <div class="layer"></div>
+        <div class="layer"></div>
+    </div>
+
+    <div id="text"></div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="center page" id="end">
+    <h1 class="title">Adelia 🎂</h1>
+    <p>Semoga semua hal baik datang ke hidupmu ✨</p>
+    <p style="opacity:0.7">— dari temanmu ardian😀</p>
+</div>
+
+<audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3">
+</audio>
+
+<script>
+// START
+function start() {
+    document.getElementById("start").style.display = "none";
+    document.getElementById("main").style.display = "block";
+    document.getElementById("music").play();
+    typeMessage();
+    confetti();
+}
+
+// TEXT STORY
+const messages = [
+"Hari ini bukan hari biasa...",
+"karena seseorang yang spesial lahir ke dunia 😄",
+"",
+"Adelia...",
+"terima kasih sudah jadi orang yang luar biasa.",
+"",
+"Semoga kamu selalu bahagia,",
+"selalu kuat menghadapi apapun,",
+"dan semua impianmu tercapai 🎉",
+"",
+"Tetap jadi Adelia yang hebat ya!",
+"",
+"Selamat ulang tahun 🎂✨"
+];
+
+let i = 0;
+function typeMessage() {
+    if (i < messages.length) {
+        let div = document.getElementById("text");
+        let p = document.createElement("p");
+        p.textContent = messages[i];
+        p.style.opacity = 0;
+        div.appendChild(p);
+
+        setTimeout(() => {
+            p.style.transition = "1s";
+            p.style.opacity = 1;
+        }, 100);
+
+        i++;
+        setTimeout(typeMessage, 1400);
+    } else {
+        setTimeout(() => {
+            document.getElementById("main").style.display = "none";
+            document.getElementById("end").style.display = "block";
+        }, 2000);
+    }
+}
+
+// CONFETTI
+function confetti() {
+    setInterval(() => {
+        let c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random()*100+"vw";
+        c.style.background = `hsl(${Math.random()*360},100%,50%)`;
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),4000);
+    },200);
+}
+
+// STARS
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = Array(100).fill().map(() => ({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    r: Math.random()*2
+}));
+
+function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="white";
+    stars.forEach(s=>{
+        ctx.beginPath();
+        ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+        ctx.fill();
+    });
+}
+setInterval(draw,50);
+</script>
+
+</body>
+</html>
